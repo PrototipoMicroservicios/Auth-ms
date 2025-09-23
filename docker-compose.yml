@@ -1,0 +1,20 @@
+services:
+  auth-ms:
+    container_name: auth-ms
+    build:
+      context: .
+      dockerfile: dockerfile.prod
+    environment:
+      PORT: "3004"
+      NATS_SERVERS: "nats://nats-main:4222"  # nats-main ya está en orders-ms_default
+      DATABASE_URL: ${AUTH_DATABASE_URL}
+
+    ports:
+      - "3004:3004"
+    networks:
+      - orders-net
+
+networks:
+  orders-net:
+    external: true
+    name: orders-ms_default

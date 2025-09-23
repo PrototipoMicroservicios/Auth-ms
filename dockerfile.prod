@@ -1,0 +1,19 @@
+FROM node:21-alpine3.19
+
+WORKDIR /usr/src/app
+
+# Dependencias
+COPY package*.json ./
+RUN npm ci
+
+# Código fuente
+COPY . .
+
+# Compilar Nest a /dist
+RUN npm run build
+
+ENV NODE_ENV=production
+EXPOSE 3004
+
+# Ejecutar la app compilada
+CMD ["node", "dist/main.js"]
